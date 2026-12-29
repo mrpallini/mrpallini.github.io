@@ -1,0 +1,97 @@
+---
+import trabajos from '../data/trabajos.json';
+const categorias = [...new Set(trabajos.flatMap(t => t.categorias))];
+---
+
+<section id="trabajos" class="contenedor">
+  <h2>Trabajos</h2>
+  <p class="intro">Filtrá por área para ver lo que te interesa.</p>
+
+  <div class="filtros" role="group" aria-label="Filtrar trabajos por categoría">
+    <button data-filtro="todos" class="activo">Todos</button>
+    {categorias.map(c => <button data-filtro={c}>{c}</button>)}
+  </div>
+
+  <div class="grilla">
+    {trabajos.map(t => (
+      <article class="tarjeta" data-categorias={t.categorias.join(' ')}>
+        <ul class="etiquetas">
+          {t.categorias.map(c => <li>{c}</li>)}
+        </ul>
+        <h3>{t.titulo}</h3>
+        <p class="descripcion">{t.descripcion}</p>
+        <p class="resultado">{t.resultado}</p>
+        <a class="enlace" href={t.link}>Ver trabajo →</a>
+      </article>
+    ))}
+  </div>
+</section>
+
+<script>
+  const botones = document.querySelectorAll<HTMLButtonElement>('[data-filtro]');
+  const tarjetas = document.querySelectorAll<HTMLElement>('.tarjeta');
+
+  botones.forEach(boton => {
+    boton.addEventListener('click', () => {
+      const filtro = boton.dataset.filtro!;
+      botones.forEach(b => b.classList.toggle('activo', b === boton));
+      tarjetas.forEach(t => {
+        const categorias = t.dataset.categorias!.split(' ');
+        t.hidden = filtro !== 'todos' && !categorias.includes(filtro);
+      });
+    });
+  });
+</script>
+
+<style>
+  section { padding-top: 4rem; padding-bottom: 6rem; border-top: 1px solid var(--borde); }
+  h2 { font-size: clamp(1.8rem, 4vw, 2.5rem); }
+  .intro { color: var(--tinta-suave); margin: 0.5rem 0 1.75rem; }
+
+  .filtros { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 2rem; }
+  .filtros button {
+    padding: 0.5rem 1.1rem;
+    border: 1.5px solid var(--borde);
+    border-radius: 999px;
+    background: var(--superficie);
+    color: var(--tinta);
+    font: inherit;
+    font-size: 0.92rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .filtros button:hover { border-color: var(--acento); color: var(--acento); }
+  .filtros button.activo { background: var(--tinta); border-color: var(--tinta); color: var(--fondo); }
+
+  .grilla { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+
+  .tarjeta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1.5rem;
+    background: var(--superficie);
+    border: 1px solid var(--borde);
+    border-radius: var(--radio);
+    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+  }
+  .tarjeta:hover { transform: translateY(-4px); box-shadow: var(--sombra); border-color: var(--acento-suave); }
+  .tarjeta[hidden] { display: none; }
+
+  .etiquetas { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .etiquetas li {
+    padding: 0.2rem 0.65rem;
+    background: var(--acento-suave);
+    color: var(--acento-hover);
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+
+  h3 { font-size: 1.3rem; }
+  .descripcion { margin: 0; color: var(--tinta-suave); font-size: 0.97rem; }
+  .resultado { margin: 0; color: var(--secundario); font-weight: 600; font-size: 0.95rem; }
+  .enlace { margin-top: auto; padding-top: 0.5rem; font-weight: 600; text-decoration: none; }
+  .enlace:hover { text-decoration: underline; }
+</style>

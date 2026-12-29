@@ -1,0 +1,93 @@
+---
+const nombre = 'Malena Pallini Galeano';
+const rol = 'Marketing | Periodismo | Contenido para redes';
+const bio = 'Me llamo Malena Pallini, soy un periodista y marketing que se dedica a crear contenido para redes sociales y periodismo.';
+const redes = [
+  { nombre: 'LinkedIn', url: 'www.linkedin.com/in/malena-pallini-galeano-14b979243' },
+  { nombre: 'Instagram', url: 'https://www.instagram.com/cineypop' },
+  { nombre: 'Email', url: 'male_galeano10@hotmail.com' },
+];
+---
+
+<section class="hero" id="sobre-mi">
+  <img class="foto" src="/foto.jpeg" alt={`Foto de ${nombre}`} width="220" height="220" />
+
+  <div class="texto">
+    <p class="rol">{rol}</p>
+    <h1>{nombre}</h1>
+    <p class="bio">{bio}</p>
+
+    <ul class="datos">
+      <li>📍 Mar del Plata, Argentina</li>
+      <li>🎓 Periodista Digital, Universidad Nacional de Mar del Plata</li>
+      <li>🎓 Community Manager y Publicidad, Coderhouse</li>
+    </ul>
+
+    <div class="acciones">
+      <a class="boton primario" href="/cv.pdf" download>Descargar CV</a>
+      <a class="boton" href="#trabajos">Ver trabajos</a>
+    </div>
+
+    <ul class="redes">
+      {redes.map(r => <li><a href={r.url}>{r.nombre}</a></li>)}
+    </ul>
+  </div>
+</section>
+
+<style>
+    .hero {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 3.5rem;
+      align-items: center;
+      padding-top: 5rem;
+      padding-bottom: 5rem;
+    }
+    .foto {
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid var(--superficie);
+      box-shadow: 14px 14px 0 var(--acento-suave), var(--sombra);
+    }
+    .rol {
+      margin: 0 0 0.75rem;
+      color: var(--acento);
+      font-weight: 600;
+      font-size: 0.85rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    h1 { font-size: clamp(2.4rem, 6vw, 4rem); margin-bottom: 1.25rem; }
+    .bio { max-width: 54ch; color: var(--tinta-suave); font-size: 1.15rem; margin: 0 0 1.25rem; }
+  
+    .datos, .redes {
+      list-style: none; padding: 0; margin: 0;
+      display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem;
+    }
+    .datos { color: var(--tinta-suave); font-size: 0.95rem; margin-bottom: 1.75rem; }
+  
+    .acciones { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1.75rem; }
+    .boton {
+      padding: 0.7rem 1.4rem;
+      border: 1.5px solid var(--tinta);
+      border-radius: 999px;
+      color: var(--tinta);
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: all 0.15s;
+    }
+    .boton:hover { background: var(--tinta); color: var(--fondo); }
+    .boton.primario { background: var(--acento); border-color: var(--acento); color: white; }
+    .boton.primario:hover { background: var(--acento-hover); border-color: var(--acento-hover); color: white; }
+  
+    .redes a { font-weight: 600; font-size: 0.95rem; }
+  
+    @media (max-width: 720px) {
+      .hero { grid-template-columns: 1fr; gap: 2.5rem; text-align: center; justify-items: center; padding-top: 3rem; }
+      .foto { width: 200px; height: 200px; box-shadow: 10px 10px 0 var(--acento-suave), var(--sombra); }
+      .datos, .redes, .acciones { justify-content: center; }
+    }
+  </style>

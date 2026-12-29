@@ -1,0 +1,64 @@
+:root {
+    --fondo: #FBF7FD;          /* lila muy claro */
+    --superficie: #FFFFFF;     /* tarjetas */
+    --tinta: #231B2E;          /* ciruela oscuro, texto principal */
+    --tinta-suave: #6A5F78;    /* texto secundario */
+    --borde: #E9DDF2;          /* lavanda claro */
+    --acento: #8B45C0;         /* lila intenso: botones y links */
+    --acento-hover: #6B2F9C;   /* lila oscuro */
+    --acento-suave: #EEDDF8;   /* fondo de etiquetas */
+    --secundario: #B02A6F;     /* rosa frambuesa: resultados */
+    --rosa-suave: #FBDDEC;     /* rosa pastel para detalles */
+  
+    --fuente-titulos: 'Fraunces Variable', Georgia, serif;
+    --fuente-texto: 'Inter Variable', system-ui, sans-serif;
+    --radio: 16px;
+    --sombra: 0 1px 2px rgb(35 27 46 / 0.05), 0 8px 24px rgb(139 69 192 / 0.10);
+  }
+  
+  *, *::before, *::after { box-sizing: border-box; }
+  
+  html { scroll-behavior: smooth; }
+  
+  body {
+    margin: 0;
+    background: var(--fondo);
+    color: var(--tinta);
+    font-family: var(--fuente-texto);
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  
+  h1, h2, h3 {
+    font-family: var(--fuente-titulos);
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    margin: 0;
+  }
+  
+  a {
+    color: var(--acento);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+    transition: color 0.15s;
+  }
+  a:hover { color: var(--acento-hover); }
+  
+  :focus-visible {
+    outline: 3px solid var(--acento);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  
+  .contenedor {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
+  
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition: none !important; }
+  }

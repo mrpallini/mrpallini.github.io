@@ -15,7 +15,7 @@ const categorias = [...new Set(trabajos.flatMap(t => t.categorias))];
   <div class="grilla">
     {trabajos.map(t => (
       <article class="tarjeta" data-categorias={JSON.stringify(t.categorias)}>
-        {t.imagen && <img src={t.imagen} alt="" loading="lazy" onerror="this.remove()" />}
+        {t.imagenes && t.imagenes.length > 0 && <img class="fondo-imagen" src={t.imagenes[0].src} alt={t.imagenes[0].alt} loading="lazy" />}
         <ul class="etiquetas">
           {t.categorias.map(c => <li>{c}</li>)}
         </ul>

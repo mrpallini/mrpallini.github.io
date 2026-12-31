@@ -1,49 +1,82 @@
 [
   {
-    "slug": "campana-lanzamiento-producto",
-    "titulo": "Campaña de lanzamiento de producto",
-    "subtitulo": "Plan de contenidos para Instagram y TikTok en el mes de salida.",
-    "categorias": ["Marketing"],
-    "imagen": "/img/trabajos/campana-lanzamiento.jpg",
-    "rol": "Estrategia y contenidos",
-    "fecha": "Marzo 2025",
-    "resultado": "+120% de alcance en 30 días",
-    "descripcion": [
-      "Diseñé el plan de contenidos para el lanzamiento de un producto de consumo masivo, con piezas pensadas para Instagram y TikTok y un calendario de tres semanas.",
-      "El eje fue una narrativa de descubrimiento: primero el problema, después la prueba y, al final, la invitación a comprar. Cada formato tuvo un objetivo distinto (alcance, guardados o clics al enlace).",
-      "Coordiné tono, visuales y llamados a la acción con el equipo de marca para que el lanzamiento se sintiera consistente en todos los puntos de contacto."
+    "slug": "moopy-cubs-cubanitos",
+    "titulo": "Moopy Cub's Cubanitos",
+    "subtitulo": "Stories para un carrito de cubanitos rellenos: marca, menú y promo.",
+    "categorias": ["Redes sociales", "Marketing"],
+    "imagenes": [
+      {
+        "src": "/img/trabajos/cubi/cubanitos_3.jpg",
+        "alt": "Story de presentación con un capibara con gorra sosteniendo un cubanito y el texto 'cubanitos rellenos al momento'"
+      },
+      {
+        "src": "/img/trabajos/cubi/cubanitos_4.jpg",
+        "alt": "Story con la foto del carrito de Moopy Cub's y las ubicaciones: Plaza del Agua y Güemes"
+      },
+      {
+        "src": "/img/trabajos/cubi/cubanitos_1.jpg",
+        "alt": "Story del menú: clásico $1.200, dulce de leche $1.300 y mix $1.400"
+      },
+      {
+        "src": "/img/trabajos/cubi/cubanitos_2.jpg",
+        "alt": "Story de promoción: comprá 5 y la sexta tiene 20% de descuento, con tarjeta de fidelización"
+      }
     ],
-    "link": "https://www.instagram.com/"
-  },
-  {
-    "slug": "cobertura-festival-ciudad",
-    "titulo": "Cobertura del festival de la ciudad",
-    "subtitulo": "Crónicas y entrevistas en el terreno durante tres jornadas.",
-    "categorias": ["Periodismo"],
-    "imagen": "",
-    "rol": "Redacción y entrevistas",
-    "fecha": "Noviembre 2024",
-    "resultado": "Nota principal del fin de semana y 4 entrevistas publicadas",
+    "rol": "Contenido para redes",
+    "fecha": "2026",
+    "resultado": "",
     "descripcion": [
-      "Cubrí el festival cultural de la ciudad durante tres días: shows, feria de emprendedores y actividades al aire libre.",
-      "Escribí una crónica de apertura, una pieza de contexto sobre la programación y entrevistas a organizadores y artistas emergentes.",
-      "El enfoque fue contar qué se sentía estar ahí: el público, los tiempos muertos entre escenarios y las historias que no entran en un comunicado de prensa."
+      "Serie de stories de Instagram para Moopy Cub's, un emprendimiento de cubanitos rellenos que vende desde un carrito en Plaza del Agua y Güemes.",
+      "La serie presenta la marca y su mascota, informa dónde encontrar el carrito, muestra el menú con precios y comunica la promoción de la tarjeta de fidelización."
     ],
     "link": ""
   },
   {
-    "slug": "calendario-redes-marca-local",
-    "titulo": "Calendario de redes para marca local",
-    "subtitulo": "Piezas semanales, comunidad y un tono reconocible.",
-    "categorias": ["Redes sociales"],
-    "imagen": "",
-    "rol": "Community manager",
-    "fecha": "Enero 2025 — Junio 2025",
-    "resultado": "Comunidad activa y +80% de interacciones promedio",
+    "slug": "reels-gastronomia",
+    "titulo": "Reels para gastronomía",
+    "subtitulo": "Contenido en video para una hamburguesería, un emprendimiento de postres y tortas y un restaurante de pastas.",
+    "categorias": ["Redes sociales", "Video", "Gastronomía"],
+    "imagenes": [
+      { "src": "/img/trabajos/reels-gastronomia/portada.png", "alt": "Cuadros de reels de una hamburguesería, un emprendimiento de postres y un restaurante de pastas" }
+    ],
+    "videos": [
+      { "cliente": "Hamburguesería", "id": "AGJUopJ82LE?si=LWTwdp_07Tg0lht8", "titulo": "Título del reel 1" },
+      { "cliente": "Postres y tortas", "id": "FJn85WK-04Q?si=s1C-bDF0fi88ESh3", "titulo": "Título del reel 3" },
+      { "cliente": "Restaurante de pastas", "id": "IKfhoEZ22Lk?si=CVBK1lqZt7XWtybf", "titulo": "Título del reel 4" }
+    ],
+    "rol": "Contenido para redes",
+    "fecha": "2026",
+    "resultado": "",
     "descripcion": [
-      "Armé y ejecuté un calendario de contenidos para una marca local, con piezas semanales para feed, historias y reels.",
-      "Definí pilares de contenido (detrás de escena, producto, comunidad y novedades) y un tono cercano, sin perder claridad comercial.",
-      "Ajusté la frecuencia y los formatos según qué respondía mejor la audiencia, y dejé un tablero simple para que el equipo pudiera seguir publicando."
+      "Contá en un párrafo qué hiciste en estos tres proyectos: guion, filmación, edición, publicación.",
+      "Y en otro, qué buscabas lograr con los videos."
+    ],
+    "link": ""
+  },
+  {
+    "slug": "moli-branding",
+    "titulo": "Branding para MOLI, fábrica de pastas",
+    "subtitulo": "Identidad visual y guía de marca para una fábrica de pastas artesanales.",
+    "categorias": ["Marketing", "Diseño"],
+    "imagenes": [
+      {
+        "src": "/img/trabajos/moli/portada.png",
+        "alt": "Portada del manual de marca de MOLI, fábrica de pastas"
+      }
+    ],
+    "videos": [],
+    "pdfs": [
+      {
+        "src": "/docs/trabajos/moli/branding_MOLI.pdf",
+        "titulo": "Manual de marca de MOLI"
+      }
+    ],
+    "rol": "Estrategia y diseño de marca",
+    "fecha": "2026",
+    "resultado": "",
+    "descripcion": [
+      "Desarrollo de la identidad visual de MOLI, una fábrica de pastas, con logo, paleta de colores, tipografías y lineamientos de uso.",
+      "El manual sirve como guía para que el equipo mantenga la misma imagen en redes, envases y punto de venta."
     ],
     "link": ""
   }

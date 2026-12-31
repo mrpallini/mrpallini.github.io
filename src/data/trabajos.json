@@ -1,9 +1,50 @@
 [
-    {
-      "titulo": "Campaña de lanzamiento de producto",
-      "categorias": ["Marketing", "Redes sociales"],
-      "descripcion": "Plan de contenidos para Instagram y TikTok.",
-      "resultado": "+120% de alcance en 30 días",
-      "link": "https://..."
-    }
-  ]
+  {
+    "slug": "campana-lanzamiento-producto",
+    "titulo": "Campaña de lanzamiento de producto",
+    "subtitulo": "Plan de contenidos para Instagram y TikTok en el mes de salida.",
+    "categorias": ["Marketing"],
+    "imagen": "/img/trabajos/campana-lanzamiento.jpg",
+    "rol": "Estrategia y contenidos",
+    "fecha": "Marzo 2025",
+    "resultado": "+120% de alcance en 30 días",
+    "descripcion": [
+      "Diseñé el plan de contenidos para el lanzamiento de un producto de consumo masivo, con piezas pensadas para Instagram y TikTok y un calendario de tres semanas.",
+      "El eje fue una narrativa de descubrimiento: primero el problema, después la prueba y, al final, la invitación a comprar. Cada formato tuvo un objetivo distinto (alcance, guardados o clics al enlace).",
+      "Coordiné tono, visuales y llamados a la acción con el equipo de marca para que el lanzamiento se sintiera consistente en todos los puntos de contacto."
+    ],
+    "link": "https://www.instagram.com/"
+  },
+  {
+    "slug": "cobertura-festival-ciudad",
+    "titulo": "Cobertura del festival de la ciudad",
+    "subtitulo": "Crónicas y entrevistas en el terreno durante tres jornadas.",
+    "categorias": ["Periodismo"],
+    "imagen": "",
+    "rol": "Redacción y entrevistas",
+    "fecha": "Noviembre 2024",
+    "resultado": "Nota principal del fin de semana y 4 entrevistas publicadas",
+    "descripcion": [
+      "Cubrí el festival cultural de la ciudad durante tres días: shows, feria de emprendedores y actividades al aire libre.",
+      "Escribí una crónica de apertura, una pieza de contexto sobre la programación y entrevistas a organizadores y artistas emergentes.",
+      "El enfoque fue contar qué se sentía estar ahí: el público, los tiempos muertos entre escenarios y las historias que no entran en un comunicado de prensa."
+    ],
+    "link": ""
+  },
+  {
+    "slug": "calendario-redes-marca-local",
+    "titulo": "Calendario de redes para marca local",
+    "subtitulo": "Piezas semanales, comunidad y un tono reconocible.",
+    "categorias": ["Redes sociales"],
+    "imagen": "",
+    "rol": "Community manager",
+    "fecha": "Enero 2025 — Junio 2025",
+    "resultado": "Comunidad activa y +80% de interacciones promedio",
+    "descripcion": [
+      "Armé y ejecuté un calendario de contenidos para una marca local, con piezas semanales para feed, historias y reels.",
+      "Definí pilares de contenido (detrás de escena, producto, comunidad y novedades) y un tono cercano, sin perder claridad comercial.",
+      "Ajusté la frecuencia y los formatos según qué respondía mejor la audiencia, y dejé un tablero simple para que el equipo pudiera seguir publicando."
+    ],
+    "link": ""
+  }
+]

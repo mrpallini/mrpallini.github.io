@@ -8,20 +8,22 @@ const categorias = [...new Set(trabajos.flatMap(t => t.categorias))];
   <p class="intro">Filtrá por área para ver lo que te interesa.</p>
 
   <div class="filtros" role="group" aria-label="Filtrar trabajos por categoría">
-    <button data-filtro="todos" class="activo">Todos</button>
-    {categorias.map(c => <button data-filtro={c}>{c}</button>)}
+    <button type="button" data-filtro="todos" class="activo">Todos</button>
+    {categorias.map(c => <button type="button" data-filtro={c}>{c}</button>)}
   </div>
 
   <div class="grilla">
     {trabajos.map(t => (
-      <article class="tarjeta" data-categorias={t.categorias.join(' ')}>
+      <article class="tarjeta" data-categorias={JSON.stringify(t.categorias)}>
+        {t.imagen && <img src={t.imagen} alt="" loading="lazy" onerror="this.remove()" />}
         <ul class="etiquetas">
           {t.categorias.map(c => <li>{c}</li>)}
         </ul>
-        <h3>{t.titulo}</h3>
-        <p class="descripcion">{t.descripcion}</p>
-        <p class="resultado">{t.resultado}</p>
-        <a class="enlace" href={t.link}>Ver trabajo →</a>
+        <div class="cuerpo">
+          <h3>{t.titulo}</h3>
+          <p class="subtitulo">{t.subtitulo}</p>
+          <a class="enlace" href={`/trabajos/${t.slug}/`}>Ver trabajo completo →</a>
+        </div>
       </article>
     ))}
   </div>
@@ -36,7 +38,7 @@ const categorias = [...new Set(trabajos.flatMap(t => t.categorias))];
       const filtro = boton.dataset.filtro!;
       botones.forEach(b => b.classList.toggle('activo', b === boton));
       tarjetas.forEach(t => {
-        const categorias = t.dataset.categorias!.split(' ');
+        const categorias: string[] = JSON.parse(t.dataset.categorias!);
         t.hidden = filtro !== 'todos' && !categorias.includes(filtro);
       });
     });
@@ -64,34 +66,124 @@ const categorias = [...new Set(trabajos.flatMap(t => t.categorias))];
   .filtros button:hover { border-color: var(--acento); color: var(--acento); }
   .filtros button.activo { background: var(--tinta); border-color: var(--tinta); color: var(--fondo); }
 
-  .grilla { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+  .grilla {
+    display: grid;
+    gap: 1.5rem;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  }
 
   .tarjeta {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
     display: flex;
     flex-direction: column;
-    gap: 0.75rem;
-    padding: 1.5rem;
-    background: var(--superficie);
-    border: 1px solid var(--borde);
-    border-radius: var(--radio);
-    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+    justify-content: space-between;
+    min-height: 480px;
+    padding: 1.35rem 1.4rem 1.5rem;
+    border-radius: 20px;
+    background: linear-gradient(160deg, var(--acento), var(--secundario));
+    box-shadow: var(--sombra);
+    color: #fff;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
   }
-  .tarjeta:hover { transform: translateY(-4px); box-shadow: var(--sombra); border-color: var(--acento-suave); }
   .tarjeta[hidden] { display: none; }
 
-  .etiquetas { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .tarjeta img {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.45s ease;
+  }
+
+  .tarjeta::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(
+      to top,
+      rgb(35 27 46 / 0.92) 0%,
+      rgb(35 27 46 / 0.55) 42%,
+      rgb(35 27 46 / 0.18) 100%
+    );
+  }
+
+  .tarjeta:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 32px rgb(35 27 46 / 0.22);
+  }
+  .tarjeta:hover img { transform: scale(1.05); }
+  .tarjeta:hover .enlace {
+    background: var(--acento);
+    color: #fff;
+  }
+  .tarjeta:has(.enlace:focus-visible) {
+    outline: 3px solid var(--acento);
+    outline-offset: 3px;
+  }
+
+  .etiquetas,
+  .cuerpo {
+    position: relative;
+    z-index: 2;
+  }
+
+  .etiquetas {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
   .etiquetas li {
-    padding: 0.2rem 0.65rem;
-    background: var(--acento-suave);
-    color: var(--acento-hover);
+    padding: 0.25rem 0.75rem;
+    background: rgb(255 255 255 / 0.22);
+    color: #fff;
     border-radius: 999px;
     font-size: 0.75rem;
     font-weight: 600;
   }
 
-  h3 { font-size: 1.3rem; }
-  .descripcion { margin: 0; color: var(--tinta-suave); font-size: 0.97rem; }
-  .resultado { margin: 0; color: var(--secundario); font-weight: 600; font-size: 0.95rem; }
-  .enlace { margin-top: auto; padding-top: 0.5rem; font-weight: 600; text-decoration: none; }
-  .enlace:hover { text-decoration: underline; }
+  .cuerpo { display: flex; flex-direction: column; gap: 0.45rem; }
+  h3 { font-size: 1.45rem; color: #fff; }
+  .subtitulo {
+    margin: 0;
+    color: rgb(255 255 255 / 0.88);
+    font-size: 0.98rem;
+  }
+
+  .enlace {
+    display: inline-flex;
+    align-items: center;
+    width: fit-content;
+    margin-top: 0.65rem;
+    padding: 0.55rem 1.1rem;
+    border-radius: 999px;
+    background: rgb(255 255 255 / 0.18);
+    color: #fff;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.2s, color 0.2s;
+  }
+  .enlace::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+  }
+
+  @media (max-width: 379px) {
+    .grilla { grid-template-columns: 1fr; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tarjeta:hover { transform: none; }
+    .tarjeta:hover img { transform: none; }
+  }
 </style>
